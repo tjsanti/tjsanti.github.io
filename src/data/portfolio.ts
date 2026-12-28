@@ -14,7 +14,7 @@ export interface Portfolio {
   preferences: string[];
   about: string[];
   experience: { id: string; title: string; organization: string; period: string; summary: string; bullets: string[] }[];
-  projects: { id: string; title: string; profileCard?: { title: string; summary: string; highlight?: string }; aliases?: string[]; repository?: string; organization: string; summary: string; detail: string[]; tags: string[]; featured: boolean }[];
+  projects: { id: string; title: string; profileCard?: { title?: string; summary: string; highlight?: string }; aliases?: string[]; repository?: string; organization: string; summary: string; detail: string[]; tags: string[]; featured: boolean }[];
   skills: string[];
   education: { id: string; title: string; institution: string; period: string; summary: string }[];
   certifications: Credential[];
@@ -103,6 +103,10 @@ export const portfolio: Portfolio = {
     },
     {
       "id": "repair-trends",
+      "profileCard": {
+        "summary": "Independently built and deployed a Gemini-powered service that combines historical repair data with AI-generated component failure predictions. Expanded coverage from",
+        "highlight": "80 to 100 of 100 expert-selected test cases."
+      },
       "title": "Repair Trends AI service",
       "aliases": [
         "Repair Trends"
