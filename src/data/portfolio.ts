@@ -14,7 +14,7 @@ export interface Portfolio {
   preferences: string[];
   about: string[];
   experience: { id: string; title: string; organization: string; period: string; summary: string; bullets: string[] }[];
-  projects: { id: string; title: string; profileCard?: { title?: string; summary: string; highlight?: string }; aliases?: string[]; repository?: string; organization: string; summary: string; detail: string[]; tags: string[]; featured: boolean }[];
+  projects: { id: string; title: string; profileCard?: { title?: string; summary: string; highlight?: string; suffix?: string }; aliases?: string[]; repository?: string; organization: string; summary: string; detail: string[]; tags: string[]; featured: boolean }[];
   skills: string[];
   education: { id: string; title: string; institution: string; period: string; summary: string }[];
   certifications: Credential[];
@@ -160,6 +160,12 @@ export const portfolio: Portfolio = {
     },
     {
       "id": "mets-outfield-modeling",
+      "profileCard": {
+        "title": "MLB outfield positioning optimization",
+        "summary": "Developed an XGBoost classifier to predict hit outcomes as part of a system designed to optimize outfielder positioning. Standardized outfield wall geometry across",
+        "highlight": "all 30 MLB ballparks",
+        "suffix": "using interpolation and spline fitting."
+      },
       "title": "Mets outfield-alignment modeling",
       "aliases": [
         "Mets outfield",

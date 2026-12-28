@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectSummary from '../components/ProjectSummary.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import AskPanel from '../components/AskPanel.astro';
@@ -64,14 +65,14 @@ const archive = portfolio.projects.filter(project => !project.featured);
           <div class="project-list">{featured.map(project => <article id={project.id} class="project-card">
             <div class="project-heading"><h3><a href={`/projects/${project.id}/`}>{project.profileCard?.title ?? project.title}</a></h3><span aria-hidden="true">↗</span></div>
             <p class="record-organization">{project.organization}</p>
-            <p>{project.profileCard?.summary ?? project.summary}{project.profileCard?.highlight && <> <strong>{project.profileCard.highlight}</strong></>}</p>
+            <p><ProjectSummary project={project} /></p>
             <ul class="tags" aria-label="Project technologies">{project.tags.map(tag => <li>{tag}</li>)}</ul><a class="detail-link" href={`/projects/${project.id}/`}>Read project details <span aria-hidden="true">→</span></a>
           </article>)}</div>
         </section>
 
         <section id="archive" class="reading-section" aria-labelledby="archive-title">
           <p class="pixel-label">PROJECT ARCHIVE</p><h2 id="archive-title">More from the workbench.</h2>
-          <div class="archive-list">{archive.map(project => <article id={project.id}><div><h3><a href={`/projects/${project.id}/`}>{project.title}</a></h3><p class="record-organization">{project.organization}</p><p>{project.summary}</p></div><a href={`/projects/${project.id}/`} aria-label={`Read ${project.title}`}><span aria-hidden="true">↗</span></a></article>)}</div>
+          <div class="archive-list">{archive.map(project => <article id={project.id}><div><h3><a href={`/projects/${project.id}/`}>{project.profileCard?.title ?? project.title}</a></h3><p class="record-organization">{project.organization}</p><p><ProjectSummary project={project} /></p></div><a href={`/projects/${project.id}/`} aria-label={`Read ${project.profileCard?.title ?? project.title}`}><span aria-hidden="true">↗</span></a></article>)}</div>
           {archive.length === 0 && <p>More project notes will appear here.</p>}
         </section>
 
