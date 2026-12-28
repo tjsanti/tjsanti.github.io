@@ -14,7 +14,7 @@ export interface Portfolio {
   preferences: string[];
   about: string[];
   experience: { id: string; title: string; organization: string; period: string; summary: string; bullets: string[] }[];
-  projects: { id: string; title: string; aliases?: string[]; repository?: string; organization: string; summary: string; detail: string[]; tags: string[]; featured: boolean }[];
+  projects: { id: string; title: string; profileCard?: { title: string; summary: string; highlight?: string }; aliases?: string[]; repository?: string; organization: string; summary: string; detail: string[]; tags: string[]; featured: boolean }[];
   skills: string[];
   education: { id: string; title: string; institution: string; period: string; summary: string }[];
   certifications: Credential[];
@@ -70,6 +70,11 @@ export const portfolio: Portfolio = {
   "projects": [
     {
       "id": "probable-cause-editing",
+      "profileCard": {
+        "title": "AI-assisted repair data editing",
+        "summary": "Built an editing workflow that combines semantic retrieval with a fine-tuned language model to reuse previous edits and generate new drafts. The primary subject-matter expert estimated a",
+        "highlight": "50% or greater reduction in editing effort."
+      },
       "title": "AI-assisted PCD editing",
       "aliases": [
         "PCD",
