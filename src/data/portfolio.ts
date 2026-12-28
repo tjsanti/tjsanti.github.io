@@ -189,6 +189,11 @@ export const portfolio: Portfolio = {
     },
     {
       "id": "find-a-fix",
+      "profileCard": {
+        "summary": "Built and deployed data pipelines using BigQuery and Dataform to process",
+        "highlight": "millions of retail sales, lookup, and diagnostic scan records.",
+        "suffix": "Automated data exports through Cloud Run and Cloud Storage to support search indexing and API updates."
+      },
       "title": "Find a Fix data pipeline",
       "aliases": [
         "Find a Fix"
