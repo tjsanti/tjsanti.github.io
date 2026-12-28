@@ -134,6 +134,10 @@ export const portfolio: Portfolio = {
     },
     {
       "id": "known-fixes",
+      "profileCard": {
+        "summary": "Built a data pipeline processing billions of dealership repair records, using Gemini to standardize part descriptions and combining historical data with expert knowledge to rank likely repairs. Launched as a core feature of a product that reached",
+        "highlight": "1,700+ subscriptions in its first three months."
+      },
       "title": "Known Fixes",
       "organization": "ALLDATA",
       "featured": true,
