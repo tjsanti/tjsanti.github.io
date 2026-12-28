@@ -31,6 +31,14 @@ for (const scenario of cases) {
   }
   for (const page of ['profile', 'explore']) {
     const dom = new JSDOM(readFileSync(`.vercel/output/static/${page}/index.html`, 'utf8'));
+    if (page === 'profile') {
+      const doc = dom.window.document;
+      const sections = ['projects', 'experience', 'archive', 'skills', 'about', ...(scenario.live ? ['ask'] : []), 'contact'];
+      assert.deepEqual([...doc.querySelectorAll('.profile-content > section')].map(section => section.id), sections);
+      assert.deepEqual([...doc.querySelectorAll('.profile-directory nav a')].map(link => link.hash), sections.map(id => '#' + id));
+      assert.ok(doc.querySelector('.profile-intro #work-preferences'));
+      assert.doesNotMatch(doc.body.textContent, /under construction/i);
+    }
     const panel = dom.window.document.querySelector('[data-ask-panel]');
     assert.equal(panel?.dataset.mode === 'live', scenario.live, `${scenario.name}: ${page} availability`);
     assert.equal(Boolean(dom.window.document.querySelector('[data-ask-form]')), scenario.live, `${scenario.name}: ${page} form`);

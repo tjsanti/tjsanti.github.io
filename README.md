@@ -25,9 +25,9 @@ npm run build
 - Entry stays in the same document. The hall boots behind the landing artwork, then the artwork moves into the game camera framing and the character appears. Reduced-motion mode skips the camera move. The engine still loads only after entry.
 - `/explore/`: Walk with WASD or arrows. Press E by an exhibit, or click its marker to walk there. Touch controls appear on narrow screens and touch devices.
 - Evidence opens in a scroll panel and pauses movement. Escape, Return to the hall, or browser Back closes it. The Exhibits directory opens the same panels without walking.
-- `/profile/`: Read the complete professional evidence, including the project archive, skills, education, certifications, recognition, and Q&A status.
+- `/profile/`: Read the complete professional evidence, including the project archive, skills, education, certifications, and recognition.
 - `/projects/probable-cause-editing/`: A project detail page. All five project records have one. AI-assisted PCD editing, Repair Trends, and Known Fixes are featured in the hall; Mets outfield-alignment modeling and the retired Find a Fix pipeline appear in the archive.
-- Q&A shows an under-construction notice in both the Profile and Game, with links to projects and contact information.
+- When Q&A is disabled, the Profile hides it and the Game shows an under-construction notice with links to projects and contact information.
 - To test the retained canned demo locally, run `QA_DEMO=1 npm run dev`. For a non-production preview build, use `QA_DEMO=1 npm run build`. Try suggestions, evidence links, a follow-up, reset, and the "Fail next reply" control. No AI provider receives anything. Leave `QA_DEMO` unset for public builds; Vercel Production ignores the demo opt-in.
 - Refresh starts a fresh visit and conversation. Nothing is stored in localStorage. The default site and canned demo do not send requests to a backend; explicitly enabled live Preview Q&A sends the bounded conversation to the server and Vercel AI Gateway.
 

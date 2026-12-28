@@ -1,5 +1,4 @@
 /** Approved Portfolio content, with positioning and project selection updated November 13, 2026. */
-export const previewNotice = 'Explore the work in the Profile or Game. AI Q&A is under construction.';
 
 export interface Credential { id: string; title: string; organization: string; period: string }
 
