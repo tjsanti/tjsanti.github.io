@@ -7,6 +7,7 @@ export interface Portfolio {
   name: string;
   title: string;
   tagline: string;
+  profileIntro: string;
   location: string;
   workAuthorization: string;
   languages: string[];
@@ -25,6 +26,7 @@ export const portfolio: Portfolio = {
   "name": "Trevor Santiago",
   "title": "Data Scientist",
   "tagline": "My work spans LLM applications, semantic retrieval, and production data pipelines.",
+  "profileIntro": "I build AI tools that help domain experts automate complex workflows and make better decisions. My experience spans fine-tuned language models, semantic retrieval, and data pipelines processing billions of records.",
   "location": "Sacramento, California",
   "workAuthorization": "US citizen, no sponsorship required.",
   "languages": [
@@ -319,7 +321,7 @@ export function validatePortfolio(corpus: Portfolio, manifest?: Exhibit[]): void
     if (!Array.isArray(value) || !value.length) throw new Error(`Portfolio requires a non-empty list: ${field}.`);
   };
   const ids = new Set<string>();
-  for (const field of ['name', 'title', 'tagline', 'location', 'workAuthorization'] as const) requireText(corpus[field], field);
+  for (const field of ['name', 'title', 'tagline', 'profileIntro', 'location', 'workAuthorization'] as const) requireText(corpus[field], field);
   for (const field of ['about', 'skills', 'languages', 'preferences'] as const) {
     requireList(corpus[field], field);
     corpus[field].forEach((value, index) => requireText(value, `${field}[${index}]`));
