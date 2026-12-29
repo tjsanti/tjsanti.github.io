@@ -74,7 +74,12 @@ const archive = portfolio.projects.filter(project => !project.featured);
           <div class="section-heading"><h2 id="experience-title">{headings.experience}</h2><span class="section-meta">{portfolio.experience.length} records</span></div>
           <div class="experience-list">{portfolio.experience.map(record => <article id={record.id} class="experience-record">
             <p class="record-period">{record.period}</p>
-            <div><h3>{record.title}</h3><p class="record-organization">{record.organization}</p><p>{record.summary}</p><ul>{record.bullets.map(bullet => <li>{bullet}</li>)}</ul></div>
+            <div>
+              <h3>{record.title}</h3>
+              <p class="record-organization">{record.organization}</p>
+              {!record.profileBullets && <p>{record.summary}</p>}
+              <ul>{(record.profileBullets ?? record.bullets).map(bullet => <li>{bullet}</li>)}</ul>
+            </div>
           </article>)}</div>
         </section>
 

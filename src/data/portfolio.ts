@@ -12,7 +12,7 @@ export interface Portfolio {
   languages: string[];
   preferences: string[];
   about: string[];
-  experience: { id: string; title: string; organization: string; period: string; summary: string; bullets: string[] }[];
+  experience: { id: string; title: string; organization: string; period: string; summary: string; bullets: string[]; profileBullets?: string[] }[];
   projects: { id: string; title: string; profileCard?: { title?: string; summary: string; highlight?: string; suffix?: string }; aliases?: string[]; repository?: string; organization: string; summary: string; detail: string[]; tags: string[]; featured: boolean }[];
   skills: string[];
   education: { id: string; title: string; institution: string; period: string; summary: string }[];
@@ -45,6 +45,12 @@ export const portfolio: Portfolio = {
       "organization": "ALLDATA · Elk Grove, California",
       "period": "November 2021 to present",
       "summary": "Build AI services, human review workflows, and cloud data pipelines.",
+      "profileBullets": [
+        "Independently design and implement AI applications, from initial research and prototyping through deployment on Google Cloud.",
+        "Develop retrieval and generation workflows using semantic search, fine-tuned language models, and commercial LLMs.",
+        "Build and maintain large-scale data pipelines using Python, SQL, BigQuery, and Airflow.",
+        "Collaborate directly with subject-matter experts to define requirements, evaluate model outputs, and refine solutions."
+      ],
       "bullets": [
         "Built the Repair Trends AI service with FastAPI, Cloud Run, Gemini through Vertex AI, and an AlloyDB cache that regenerates results when upstream component inputs change. The beta/staging rollout is complete.",
         "Independently built a Probable Cause Data editing system that fills text edits from a library of previously applied edits using progressive matching. When no match is found, it uses a separately fine-tuned Flan-T5 Small model to generate a new draft edit.",
