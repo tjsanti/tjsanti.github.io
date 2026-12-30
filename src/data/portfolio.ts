@@ -65,6 +65,11 @@ export const portfolio: Portfolio = {
       "organization": "New York Mets",
       "period": "January 2021 to August 2021",
       "summary": "Built predictive-model components and venue features for a larger outfield-alignment system.",
+      "profileBullets": [
+        "Developed an XGBoost classifier to predict batted-ball outcomes as part of an outfield positioning optimization system.",
+        "Helped model how different batter–pitcher matchups influenced optimal outfielder positioning.",
+        "Used interpolation and spline fitting to map outfield walls across MLB stadiums, enabling the classifier to distinguish balls projected to land inside the field from those projected to clear the wall."
+      ],
       "bullets": [
         "Owned an XGBoost hit-outcome classifier within a multi-model system designed to maximize expected outs for batter and pitcher matchups.",
         "Trained and evaluated the classifier using separate historical training, evaluation, and held-out test sets.",
