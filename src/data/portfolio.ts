@@ -21,6 +21,18 @@ export interface Portfolio {
   links: { github: string; linkedin: string; contact: string; resume: string | null };
 }
 
+export const skillGroups = {
+  'AI & Machine Learning': [
+    'Machine learning', 'Deep learning', 'Retrieval-Augmented Generation (RAG)',
+    'Semantic retrieval', 'LLM fine-tuning', 'Prompt engineering', 'Model evaluation',
+  ],
+  'ML Libraries & Tools': ['XGBoost', 'scikit-learn', 'FAISS', 'Pandas', 'NumPy'],
+  'Languages & Frameworks': ['Python', 'SQL', 'TypeScript', 'FastAPI', 'Flask'],
+  'Data Engineering & Databases': ['BigQuery', 'Airflow', 'Dataform', 'PostgreSQL', 'AlloyDB'],
+  'Cloud & Infrastructure': ['Google Cloud', 'Vertex AI', 'Cloud Run', 'Cloud Functions', 'Cloud Storage', 'Docker'],
+  'Developer Tools': ['Claude Code', 'Codex'],
+};
+
 export const portfolio: Portfolio = {
   "name": "Trevor Santiago",
   "title": "Data Scientist",
@@ -226,36 +238,7 @@ export const portfolio: Portfolio = {
       ]
     }
   ],
-  "skills": [
-    "Python",
-    "SQL",
-    "LLM applications",
-    "Semantic retrieval",
-    "Prompt engineering",
-    "Data pipelines",
-    "FastAPI",
-    "Flask",
-    "Docker",
-    "TypeScript",
-    "SQLite",
-    "scikit-learn",
-    "XGBoost",
-    "Pandas",
-    "NumPy",
-    "FAISS",
-    "AlloyDB / PostgreSQL",
-    "BigQuery",
-    "Dataform",
-    "Airflow",
-    "Vertex AI",
-    "Cloud Run",
-    "Cloud Functions",
-    "Cloud Storage",
-    "Solr",
-    "Claude Code",
-    "Codex",
-    "Vercel"
-  ],
+  "skills": Object.values(skillGroups).flat(),
   "education": [
     {
       "id": "usf-data-science",
