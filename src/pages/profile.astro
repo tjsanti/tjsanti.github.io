@@ -120,8 +120,13 @@ const archive = portfolio.projects.filter(project => !project.featured);
 
         <section id="contact" class="reading-section" aria-labelledby="contact-title">
           <h2 id="contact-title">{headings.contact}</h2>
-          <p><a href={portfolio.links.contact}>{portfolio.links.contact.replace('mailto:', '')}</a></p>
-          <div class="contact-links"><a href={portfolio.links.github}>GitHub <span aria-hidden="true">↗</span></a><a href={portfolio.links.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a><a href={portfolio.links.resume ?? portfolio.links.contact}>{portfolio.links.resume ? 'Resume' : 'Request resume'} <span aria-hidden="true">↗</span></a></div>
+          <p>I'm always happy to connect with people interested in AI, machine learning, and software engineering. Feel free to reach out.</p>
+          <p><strong><a href={portfolio.links.contact}>{portfolio.links.contact.replace('mailto:', '')}</a></strong></p>
+          <div class="contact-links">
+            <a href={portfolio.links.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href={portfolio.links.github}>GitHub <span aria-hidden="true">↗</span></a>
+            <a href={portfolio.links.resume ?? portfolio.links.contact}>{portfolio.links.resume ? 'Resume' : 'Request resume'} <span aria-hidden="true">↗</span></a>
+          </div>
         </section>
       </div>
     </div>
