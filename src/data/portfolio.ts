@@ -49,8 +49,10 @@ export const portfolio: Portfolio = {
     "US remote work preferred. Open to relocation for hybrid work in the San Francisco Bay Area or San Diego."
   ],
   "about": [
-    "I'm Trevor Santiago, a data scientist at ALLDATA building AI applications and data workflows. My recent work includes Gemini-powered services, semantic retrieval, and tools that help subject-matter experts reuse prior edits and review AI-generated drafts.",
-    "I like taking an unclear problem through research, prototyping, and implementation. At ALLDATA, that has meant working directly with subject-matter experts, building FastAPI services on Google Cloud, and checking model output against the cases those experts care about."
+    "My background is in mathematics and data science, and I've always enjoyed figuring out how things work. That curiosity has taken me from modeling baseball outcomes for the New York Mets to building AI applications at ALLDATA.",
+    "I'm particularly drawn to problems where the solution isn't immediately obvious. I enjoy working directly with the people experiencing a problem, experimenting with different approaches, and turning what I learn into something useful.",
+    "Outside of work, I enjoy running, mountain biking, hiking, cooking, reading nonfiction, and playing video games. I also spend time experimenting with self-hosted language models, AI agents, and the occasional side project.",
+    "I usually have a rotating hobby, too. Something I'll dive deep into for a few months before another interest catches my attention. Right now, it's chess."
   ],
   "experience": [
     {
