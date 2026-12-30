@@ -90,6 +90,7 @@ test('project outcomes reflect the beta rollout, product subscriptions, and reti
 test('credentials and preferences cite records available in the Profile', () => {
   const credentials = getDemoAnswer('What certifications does Trevor have?');
   assert.match(credentials.text, /Hugging Face/);
+  assert.doesNotMatch(credentials.text, /Bootcamp|Cloud Fundamentals/);
   assert.deepEqual(credentials.citations.map(item => item.href), ['/profile/#certifications', '/profile/#recognition']);
   const preferences = getDemoAnswer('Does Trevor prefer remote work?');
   assert.match(preferences.text, /US remote work preferred/);

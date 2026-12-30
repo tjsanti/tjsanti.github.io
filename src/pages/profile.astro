@@ -99,8 +99,14 @@ const archive = portfolio.projects.filter(project => !project.featured);
               </div>
             ))}
           </div>
-          <div id="education" class="education-list">{portfolio.education.map(record => <article id={record.id}><p class="record-period">{record.period}</p><h3>{record.title}</h3><p class="record-organization">{record.institution}</p><p>{record.summary}</p></article>)}</div>
-          <Credentials />
+          <div id="education" class="education-list">
+            {portfolio.education.map(record => <article id={record.id}>
+              <h3>{record.title}</h3>
+              <p class="record-organization">{record.institution} · {record.period.slice(-4)}</p>
+              {record.minor && <p>{record.minor}</p>}
+            </article>)}
+          </div>
+          <Credentials profile />
         </section>
 
         <section id="about" class="reading-section" aria-labelledby="about-title">
@@ -128,7 +134,7 @@ const archive = portfolio.projects.filter(project => !project.featured);
   .skill-groups{display:grid;gap:24px;margin-bottom:34px}
   .skill-groups h3{font-size:17px;margin-bottom:10px}
   .skills-list{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:9px;margin:0}
-  .skills-list li{background:#e8efdf;border-left:3px solid #8ba175;padding:7px 12px;font-size:14px;line-height:1.5}.education-list{display:grid;gap:20px;scroll-margin-top:30px}.education-list article{padding-top:23px;border-top:1px solid #dce2d3;scroll-margin-top:30px}.education-list .record-period{margin-top:0}.education-list h3{font-size:19px}.contact-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.contact-links a{border:1px solid #b5c7aa;padding:10px 15px;text-decoration:none;font-size:14px}.contact-links span{margin-left:12px}a:focus-visible{outline:3px solid #a18547;outline-offset:5px}a:hover{color:#8b713d}.solid-link:hover{color:#fff;background:#35614e}
+  .skills-list li{background:#e8efdf;border-left:3px solid #8ba175;padding:7px 12px;font-size:14px;line-height:1.5}.education-list{display:grid;gap:20px;scroll-margin-top:30px}.education-list article{padding-top:23px;border-top:1px solid #dce2d3;scroll-margin-top:30px}.education-list article p:last-child{margin-bottom:0}.education-list h3{font-size:19px}.contact-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.contact-links a{border:1px solid #b5c7aa;padding:10px 15px;text-decoration:none;font-size:14px}.contact-links span{margin-left:12px}a:focus-visible{outline:3px solid #a18547;outline-offset:5px}a:hover{color:#8b713d}.solid-link:hover{color:#fff;background:#35614e}
   @media(max-width:1000px){.profile{padding:45px 28px 65px}.profile-intro{gap:32px}.profile-body{grid-template-columns:155px minmax(0,1fr);gap:35px}.experience-record{grid-template-columns:1fr;gap:4px}.reading-section{padding-bottom:40px;margin-bottom:48px}.hall-preview{aspect-ratio:1}}
   @media(max-width:700px){.profile{padding:34px 20px 50px}.profile-intro{grid-template-columns:1fr;gap:32px}.hall-preview{display:none}.profile-body{display:block}.profile-directory nav{position:static;flex-direction:row;flex-wrap:wrap;gap:12px 20px;margin:0 0 35px}.profile-directory nav .pixel-label{width:100%;margin:0}.directory-note{display:none}.intro-links{gap:16px;font-size:13px}.intro-links span{margin-left:2px}.solid-link{padding:12px 10px}.intro-summary{font-size:17px}.role{font-size:18px}.project-card{padding:20px}.section-meta{display:none}.reading-section p,.reading-section li{font-size:15px}.reading-section .pixel-label{font-size:7px}.reading-section .tags li{font-size:11px}.reading-section .skills-list li{font-size:13px}.contact-links a{padding:9px 12px}}
 </style>

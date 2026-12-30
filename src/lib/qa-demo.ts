@@ -1,4 +1,4 @@
-import { portfolio } from '../data/portfolio.ts';
+import { portfolio, professionalDevelopment } from '../data/portfolio.ts';
 import type { Citation, QAMessage } from './qa.ts';
 
 export type DemoCitation = Citation;
@@ -26,7 +26,7 @@ export function getDemoAnswer(question: string, conversation: DemoMessage[] = []
   }
   if (project) return { text: `${demoPrefix}${project.summary}\n\n${project.detail.join('\n\n')}\n\nTechnologies: ${project.tags.join(', ')}.`, citations: [citation(project.title, project.id)] };
   if (/preferences|remote|relocat|location|work authorization|sponsorship|citizen/.test(query)) return { text: `${demoPrefix}${portfolio.location}. ${portfolio.workAuthorization}\n\n${portfolio.preferences.join('\n\n')}`, citations: [citation('Location and work preferences', 'work-preferences')] };
-  if (/certificat|credentials|courses|recognition|awards?/.test(query)) return { text: `${demoPrefix}${[...portfolio.certifications, ...portfolio.recognition].map(record => `${record.title}, ${record.organization}, ${record.period}.`).join('\n')}`, citations: [citation('Certifications', 'certifications'), citation('Recognition', 'recognition')] };
+  if (/professional development|certificat|credentials|courses|recognition|awards?/.test(query)) return { text: `${demoPrefix}${[...professionalDevelopment, ...portfolio.recognition].map(record => `${record.title}, ${record.organization}, ${record.period}.`).join('\n')}`, citations: [citation('Professional Development', 'certifications'), citation('Recognition', 'recognition')] };
   if (/languages?/.test(query)) return { text: `${demoPrefix}Programming tools include ${portfolio.skills.join(', ')}.\n\nProfessional working language: ${portfolio.languages.join(', ')}.`, citations: [citation('Skills', 'skills'), citation('Profile details', 'work-preferences')] };
   if (/skills?|technolog|python|typescript|technical|fine.tun|qlora/.test(query)) return { text: `${demoPrefix}Trevor uses ${portfolio.skills.join(', ')}.`, citations: [citation('Skills', 'skills')] };
   if (/experience|career|history|worked|roles?|background|alldata|mets/.test(query)) return { text: `${demoPrefix}${portfolio.experience.map(role => `${role.title} at ${role.organization}, ${role.period}. ${role.summary}\n${role.bullets.join('\n')}`).join('\n\n')}`, citations: [citation('Experience', 'experience')] };

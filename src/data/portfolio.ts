@@ -15,7 +15,7 @@ export interface Portfolio {
   experience: { id: string; title: string; organization: string; period: string; summary: string; bullets: string[]; profileBullets?: string[] }[];
   projects: { id: string; title: string; profileCard?: { title?: string; summary: string; highlight?: string; suffix?: string }; aliases?: string[]; repository?: string; organization: string; summary: string; detail: string[]; tags: string[]; featured: boolean }[];
   skills: string[];
-  education: { id: string; title: string; institution: string; period: string; summary: string }[];
+  education: { id: string; title: string; institution: string; period: string; minor?: string; summary: string }[];
   certifications: Credential[];
   recognition: Credential[];
   links: { github: string; linkedin: string; contact: string; resume: string | null };
@@ -32,6 +32,8 @@ export const skillGroups = {
   'Cloud & Infrastructure': ['Google Cloud', 'Vertex AI', 'Cloud Run', 'Cloud Functions', 'Cloud Storage', 'Docker'],
   'Developer Tools': ['Claude Code', 'Codex'],
 };
+
+const mathMinor = 'Minor in Statistical Science';
 
 export const portfolio: Portfolio = {
   "name": "Trevor Santiago",
@@ -252,7 +254,8 @@ export const portfolio: Portfolio = {
       "title": "B.S. in Mathematical Sciences",
       "institution": "University of California, Santa Barbara",
       "period": "July 2016 to June 2020",
-      "summary": "Minor in Statistical Science. Selected coursework: linear algebra, probability, stochastic processes, operations research, and linear regression."
+      "minor": mathMinor,
+      "summary": `${mathMinor}. Selected coursework: linear algebra, probability, stochastic processes, operations research, and linear regression.`
     }
   ],
   "certifications": [
@@ -302,6 +305,10 @@ export const portfolio: Portfolio = {
     "resume": null
   }
 };
+
+export const professionalDevelopment = portfolio.certifications.filter(course =>
+  ['hf-llms', 'langchain-data', 'langchain-apps'].includes(course.id)
+);
 
 export type Exhibit = {
   id: string;
