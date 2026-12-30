@@ -17,7 +17,7 @@ export function getDemoAnswer(question: string, conversation: DemoMessage[] = []
     text: 'This local demo cannot assess job fit. It provides canned replies from reviewed Portfolio content rather than interpreting a job description. You can inspect the skills and experience directly.',
     citations: [citation('Skills', 'skills'), citation('Experience', 'experience')],
   };
-  let project = portfolio.projects.find(item => [item.title, item.id, ...(item.aliases ?? [])].some(name => new RegExp(`\\b${name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(query)));
+  let project = portfolio.projects.find(item => [item.title, item.profileCard?.title, item.id, ...(item.aliases ?? [])].some(name => name && new RegExp(`\\b${name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(query)));
   if (!project && /^(tell me more|more|why|how|what about it|what did it use)\b/.test(query)) {
     const projectIds = new Set(portfolio.projects.map(item => item.id));
     const last = [...conversation].reverse().find(message => message.role === 'assistant' && message.citations?.some(item => projectIds.has(item.href.split('#')[1])));

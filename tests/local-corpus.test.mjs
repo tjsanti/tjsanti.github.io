@@ -96,3 +96,11 @@ test('credentials and preferences cite records available in the Profile', () => 
   assert.match(preferences.text, /US remote work preferred/);
   assert.equal(preferences.citations[0].href, '/profile/#work-preferences');
 });
+
+test('the demo recognizes the project titles shown on the Profile', () => {
+  for (const project of portfolio.projects) {
+    const title = project.profileCard?.title ?? project.title;
+    const answer = getDemoAnswer(`Tell me about ${title}`);
+    assert.equal(answer.citations[0]?.href, `/profile/#${project.id}`, title);
+  }
+});

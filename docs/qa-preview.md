@@ -87,7 +87,7 @@ All non-API routes remain prerendered. `.vercel/output` is the deployment artifa
 ## Troubleshooting
 
 - **HTTP 403 `customer_verification_required` from Gateway:** add a valid payment method to the Vercel team that owns the key, then wait for verification/free-credit activation and retry the same Preview. This is an account-level prerequisite; changing code or redeploying does not satisfy it. Keep paid top-ups disabled if you intend to use only the free allowance.
-- **Under construction:** confirm `QA_ENABLED` is `1`, scoped to this exact branch, and redeploy. Production always shows this state.
+- **Under construction:** confirm `QA_ENABLED` is `1`, scoped to this exact branch, and redeploy. In Production the Game shows this notice and the Profile hides Q&A.
 - **Unavailable on every submission:** verify this is an AI Gateway key from the intended Vercel team, free credits are available, the selected model is free-tier eligible, and it supports structured outputs plus low reasoning effort. Gateway errors such as invalid keys, exhausted credits, or per-model rate limits return the same unavailable state; raw errors are not exposed. In browser Network, 503 is the application's generic provider/unavailable response; 401/403 or an HTML response can come from deployment protection or the firewall.
 - **Unexpected sign-in/HTML response:** open the Preview URL directly and authenticate, then retry from the same hostname.
 - **404 at `/api/ask`:** ensure Vercel built this branch with the Astro preset and its default framework output settings, not a manually overridden static output directory.
