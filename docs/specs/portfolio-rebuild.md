@@ -2,6 +2,10 @@
 
 **Status:** Accepted
 
+**Profile update (2026-12-29)**
+
+The Profile leads with selected work and concise project and experience summaries. Project pages retain the technical details. When Q&A is disabled, the Profile omits it and the Game retains the under-construction notice. These decisions supersede earlier requirements below for full-length Profile copy and notices in both locations.
+
 **Provider update (2026-11-13):** Trevor selected the Vercel AI Gateway free tier and removed the ZDR requirement. [ADR 0004](../adr/0004-use-vercel-ai-gateway-with-standard-retention.md) supersedes the Groq-specific portion of ADR 0003.
 
 This specification defines the replacement for Trevor Santiago's current portfolio website. It covers the product, experience, architecture, delivery stages, and operating constraints. Selecting and writing the final portfolio content is a separate task.

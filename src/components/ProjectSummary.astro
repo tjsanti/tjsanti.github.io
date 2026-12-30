@@ -1,0 +1,8 @@
+---
+import type { Portfolio } from '../data/portfolio';
+
+interface Props { project: Portfolio['projects'][number] }
+const { project } = Astro.props;
+const card = project.profileCard;
+---
+{card?.summary ?? project.summary}{card?.highlight && <> <strong>{card.highlight}</strong></>}{card?.suffix && ' ' + card.suffix}

@@ -33,7 +33,7 @@ Under the project's **Settings → Environment Variables**, add each variable be
 
 Leave `QA_DEMO` unset. Remove obsolete `GROQ_API_KEY`, `GROQ_MODEL`, and `GROQ_ZDR_ENABLED` variables if you created them; they are no longer read. Do not override Vercel's built-in `VERCEL_ENV` variable. The server reads the key only on the server; it never becomes a browser variable.
 
-`QA_ENABLED=1` enables the Preview form. Leaving it unset or setting it to `0` keeps the public under-construction panel. Missing/invalid credentials produce the unavailable state. Changing flags requires a fresh deployment because the pages are prerendered. Changing the key or model should also be followed by a fresh deployment so the UI and function use one consistent configuration.
+`QA_ENABLED=1` enables the Preview form. Leaving it unset or setting it to `0` hides Q&A on the Profile and keeps the Game’s under-construction panel. Missing/invalid credentials produce the unavailable state. Changing flags requires a fresh deployment because the pages are prerendered. Changing the key or model should also be followed by a fresh deployment so the UI and function use one consistent configuration.
 
 Built Preview and Production functions read the key from runtime environment variables only; the key is not compiled into browser or server artifacts. The deployment checks scan both kinds of artifact and verify that removing a runtime key disables requests. Only the local dev server uses a development-only fallback for `.env.local` values.
 
@@ -72,13 +72,13 @@ Use public or synthetic job descriptions, never confidential material. Repeat in
 | Refresh | Refresh after a conversation | Conversation is cleared |
 | Provider failure | Use an invalid Preview-only key, redeploy, and submit; then restore the real key and redeploy | Honest unavailable state, retained question for retry, no secret/raw error/canned fallback |
 | Privacy/network | Inspect browser network and storage during Q&A | Requests go to same-origin `/api/ask`; no Gateway key or direct Gateway request in the browser; no conversation in localStorage, URLs, or analytics |
-| Disabled state | Set `QA_ENABLED=0` and redeploy the Preview | Both locations return to under construction and the endpoint refuses calls |
+| Disabled state | Set `QA_ENABLED=0` and redeploy the Preview | The Profile hides Q&A, the Game shows the under-construction notice, and the endpoint refuses calls |
 
 The automated tests simulate provider success and failure without spending tokens or requiring secrets. No real model evaluation has been claimed by those tests. Production remains hard-disabled in the code, even if someone accidentally supplies all the flags there. A later change must deliberately remove that block after the release gate in `docs/specs/portfolio-rebuild.md` passes.
 
 ## Local development
 
-No environment file is needed for the default under-construction site. Use `QA_DEMO=1 npm run dev` for the canned demo.
+No environment file is needed for the default site. Use `QA_DEMO=1 npm run dev` for the canned demo.
 
 For actual Gateway calls, copy `.env.example` to `.env.local`, set `AI_GATEWAY_API_KEY` privately, and set `QA_ENABLED=1`. The default model is already in the example. Run `npm run dev`; do not commit the local file. `npm run check`, `npm test`, and `npm run build` require no credentials.
 
@@ -87,7 +87,7 @@ All non-API routes remain prerendered. `.vercel/output` is the deployment artifa
 ## Troubleshooting
 
 - **HTTP 403 `customer_verification_required` from Gateway:** add a valid payment method to the Vercel team that owns the key, then wait for verification/free-credit activation and retry the same Preview. This is an account-level prerequisite; changing code or redeploying does not satisfy it. Keep paid top-ups disabled if you intend to use only the free allowance.
-- **Under construction:** confirm `QA_ENABLED` is `1`, scoped to this exact branch, and redeploy. Production always shows this state.
+- **Under construction:** confirm `QA_ENABLED` is `1`, scoped to this exact branch, and redeploy. In Production the Game shows this notice and the Profile hides Q&A.
 - **Unavailable on every submission:** verify this is an AI Gateway key from the intended Vercel team, free credits are available, the selected model is free-tier eligible, and it supports structured outputs plus low reasoning effort. Gateway errors such as invalid keys, exhausted credits, or per-model rate limits return the same unavailable state; raw errors are not exposed. In browser Network, 503 is the application's generic provider/unavailable response; 401/403 or an HTML response can come from deployment protection or the firewall.
 - **Unexpected sign-in/HTML response:** open the Preview URL directly and authenticate, then retry from the same hostname.
 - **404 at `/api/ask`:** ensure Vercel built this branch with the Astro preset and its default framework output settings, not a manually overridden static output directory.

@@ -1,5 +1,4 @@
 /** Approved Portfolio content, with positioning and project selection updated November 13, 2026. */
-export const previewNotice = 'Explore the work in the Profile or Game. AI Q&A is under construction.';
 
 export interface Credential { id: string; title: string; organization: string; period: string }
 
@@ -7,24 +6,40 @@ export interface Portfolio {
   name: string;
   title: string;
   tagline: string;
+  profileIntro: string;
   location: string;
   workAuthorization: string;
   languages: string[];
   preferences: string[];
   about: string[];
-  experience: { id: string; title: string; organization: string; period: string; summary: string; bullets: string[] }[];
-  projects: { id: string; title: string; aliases?: string[]; repository?: string; organization: string; summary: string; detail: string[]; tags: string[]; featured: boolean }[];
+  experience: { id: string; title: string; organization: string; period: string; summary: string; bullets: string[]; profileBullets?: string[] }[];
+  projects: { id: string; title: string; profileCard?: { title?: string; summary: string; highlight?: string; suffix?: string }; aliases?: string[]; repository?: string; organization: string; summary: string; detail: string[]; tags: string[]; featured: boolean }[];
   skills: string[];
-  education: { id: string; title: string; institution: string; period: string; summary: string }[];
+  education: { id: string; title: string; institution: string; period: string; minor?: string; summary: string }[];
   certifications: Credential[];
   recognition: Credential[];
   links: { github: string; linkedin: string; contact: string; resume: string | null };
 }
 
+export const skillGroups = {
+  'AI & Machine Learning': [
+    'Machine learning', 'Deep learning', 'Retrieval-Augmented Generation (RAG)',
+    'Semantic retrieval', 'LLM fine-tuning', 'Prompt engineering', 'Model evaluation',
+  ],
+  'ML Libraries & Tools': ['XGBoost', 'scikit-learn', 'FAISS', 'Pandas', 'NumPy'],
+  'Languages & Frameworks': ['Python', 'SQL', 'TypeScript', 'FastAPI', 'Flask'],
+  'Data Engineering & Databases': ['BigQuery', 'Airflow', 'Dataform', 'PostgreSQL', 'AlloyDB'],
+  'Cloud & Infrastructure': ['Google Cloud', 'Vertex AI', 'Cloud Run', 'Cloud Functions', 'Cloud Storage', 'Docker'],
+  'Developer Tools': ['Claude Code', 'Codex'],
+};
+
+const mathMinor = 'Minor in Statistical Science';
+
 export const portfolio: Portfolio = {
   "name": "Trevor Santiago",
   "title": "Data Scientist",
   "tagline": "My work spans LLM applications, semantic retrieval, and production data pipelines.",
+  "profileIntro": "I build AI tools that help domain experts automate complex workflows and make better decisions. My experience spans fine-tuned language models, semantic retrieval, and data pipelines processing billions of records.",
   "location": "Sacramento, California",
   "workAuthorization": "US citizen, no sponsorship required.",
   "languages": [
@@ -34,8 +49,10 @@ export const portfolio: Portfolio = {
     "US remote work preferred. Open to relocation for hybrid work in the San Francisco Bay Area or San Diego."
   ],
   "about": [
-    "I'm Trevor Santiago, a data scientist at ALLDATA building AI applications and data workflows. My recent work includes Gemini-powered services, semantic retrieval, and tools that help subject-matter experts reuse prior edits and review AI-generated drafts.",
-    "I like taking an unclear problem through research, prototyping, and implementation. At ALLDATA, that has meant working directly with subject-matter experts, building FastAPI services on Google Cloud, and checking model output against the cases those experts care about."
+    "My background is in mathematics and data science, and I've always enjoyed figuring out how things work. That curiosity has taken me from modeling baseball outcomes for the New York Mets to building AI applications at ALLDATA.",
+    "I'm particularly drawn to problems where the solution isn't immediately obvious. I enjoy working directly with the people experiencing a problem, experimenting with different approaches, and turning what I learn into something useful.",
+    "Outside of work, I enjoy running, mountain biking, hiking, cooking, reading nonfiction, and playing video games. I also spend time experimenting with self-hosted language models, AI agents, and the occasional side project.",
+    "I usually have a rotating hobby, too. Something I'll dive deep into for a few months before another interest catches my attention. Right now, it's chess."
   ],
   "experience": [
     {
@@ -44,6 +61,12 @@ export const portfolio: Portfolio = {
       "organization": "ALLDATA · Elk Grove, California",
       "period": "November 2021 to present",
       "summary": "Build AI services, human review workflows, and cloud data pipelines.",
+      "profileBullets": [
+        "Independently design and implement AI applications, from initial research and prototyping through deployment on Google Cloud.",
+        "Develop retrieval and generation workflows using semantic search, fine-tuned language models, and commercial LLMs.",
+        "Build and maintain large-scale data pipelines using Python, SQL, BigQuery, and Airflow.",
+        "Collaborate directly with subject-matter experts to define requirements, evaluate model outputs, and refine solutions."
+      ],
       "bullets": [
         "Built the Repair Trends AI service with FastAPI, Cloud Run, Gemini through Vertex AI, and an AlloyDB cache that regenerates results when upstream component inputs change. The beta/staging rollout is complete.",
         "Independently built a Probable Cause Data editing system that fills text edits from a library of previously applied edits using progressive matching. When no match is found, it uses a separately fine-tuned Flan-T5 Small model to generate a new draft edit.",
@@ -58,6 +81,11 @@ export const portfolio: Portfolio = {
       "organization": "New York Mets",
       "period": "January 2021 to August 2021",
       "summary": "Built predictive-model components and venue features for a larger outfield-alignment system.",
+      "profileBullets": [
+        "Developed an XGBoost classifier to predict batted-ball outcomes as part of an outfield positioning optimization system.",
+        "Helped model how different batter–pitcher matchups influenced optimal outfielder positioning.",
+        "Used interpolation and spline fitting to map outfield walls across MLB stadiums, enabling the classifier to distinguish balls projected to land inside the field from those projected to clear the wall."
+      ],
       "bullets": [
         "Owned an XGBoost hit-outcome classifier within a multi-model system designed to maximize expected outs for batter and pitcher matchups.",
         "Trained and evaluated the classifier using separate historical training, evaluation, and held-out test sets.",
@@ -68,6 +96,11 @@ export const portfolio: Portfolio = {
   "projects": [
     {
       "id": "probable-cause-editing",
+      "profileCard": {
+        "title": "AI-assisted repair data editing",
+        "summary": "Built an editing workflow that combines semantic retrieval with a fine-tuned language model to reuse previous edits and generate new drafts. The primary subject-matter expert estimated a",
+        "highlight": "50% or greater reduction in editing effort."
+      },
       "title": "AI-assisted PCD editing",
       "aliases": [
         "PCD",
@@ -96,6 +129,10 @@ export const portfolio: Portfolio = {
     },
     {
       "id": "repair-trends",
+      "profileCard": {
+        "summary": "Independently built and deployed a Gemini-powered service that combines historical repair data with AI-generated component failure predictions. Expanded coverage from",
+        "highlight": "80 to 100 of 100 expert-selected test cases."
+      },
       "title": "Repair Trends AI service",
       "aliases": [
         "Repair Trends"
@@ -123,6 +160,10 @@ export const portfolio: Portfolio = {
     },
     {
       "id": "known-fixes",
+      "profileCard": {
+        "summary": "Built a data pipeline processing billions of dealership repair records, using Gemini to standardize part descriptions and combining historical data with expert knowledge to rank likely repairs. Launched as a core feature of a product that reached",
+        "highlight": "1,700+ subscriptions in its first three months."
+      },
       "title": "Known Fixes",
       "organization": "ALLDATA",
       "featured": true,
@@ -145,6 +186,12 @@ export const portfolio: Portfolio = {
     },
     {
       "id": "mets-outfield-modeling",
+      "profileCard": {
+        "title": "MLB outfield positioning optimization",
+        "summary": "Developed an XGBoost classifier to predict hit outcomes as part of a system designed to optimize outfielder positioning. Standardized outfield wall geometry across",
+        "highlight": "all 30 MLB ballparks",
+        "suffix": "using interpolation and spline fitting."
+      },
       "title": "Mets outfield-alignment modeling",
       "aliases": [
         "Mets outfield",
@@ -168,6 +215,11 @@ export const portfolio: Portfolio = {
     },
     {
       "id": "find-a-fix",
+      "profileCard": {
+        "summary": "Built and deployed data pipelines using BigQuery and Dataform to process",
+        "highlight": "millions of retail sales, lookup, and diagnostic scan records.",
+        "suffix": "Automated data exports through Cloud Run and Cloud Storage to support search indexing and API updates."
+      },
       "title": "Find a Fix data pipeline",
       "aliases": [
         "Find a Fix"
@@ -190,36 +242,7 @@ export const portfolio: Portfolio = {
       ]
     }
   ],
-  "skills": [
-    "Python",
-    "SQL",
-    "LLM applications",
-    "Semantic retrieval",
-    "Prompt engineering",
-    "Data pipelines",
-    "FastAPI",
-    "Flask",
-    "Docker",
-    "TypeScript",
-    "SQLite",
-    "scikit-learn",
-    "XGBoost",
-    "Pandas",
-    "NumPy",
-    "FAISS",
-    "AlloyDB / PostgreSQL",
-    "BigQuery",
-    "Dataform",
-    "Airflow",
-    "Vertex AI",
-    "Cloud Run",
-    "Cloud Functions",
-    "Cloud Storage",
-    "Solr",
-    "Claude Code",
-    "Codex",
-    "Vercel"
-  ],
+  "skills": Object.values(skillGroups).flat(),
   "education": [
     {
       "id": "usf-data-science",
@@ -233,7 +256,8 @@ export const portfolio: Portfolio = {
       "title": "B.S. in Mathematical Sciences",
       "institution": "University of California, Santa Barbara",
       "period": "July 2016 to June 2020",
-      "summary": "Minor in Statistical Science. Selected coursework: linear algebra, probability, stochastic processes, operations research, and linear regression."
+      "minor": mathMinor,
+      "summary": `${mathMinor}. Selected coursework: linear algebra, probability, stochastic processes, operations research, and linear regression.`
     }
   ],
   "certifications": [
@@ -284,6 +308,10 @@ export const portfolio: Portfolio = {
   }
 };
 
+export const professionalDevelopment = portfolio.certifications.filter(course =>
+  ['hf-llms', 'langchain-data', 'langchain-apps'].includes(course.id)
+);
+
 export type Exhibit = {
   id: string;
   label: string;
@@ -319,7 +347,7 @@ export function validatePortfolio(corpus: Portfolio, manifest?: Exhibit[]): void
     if (!Array.isArray(value) || !value.length) throw new Error(`Portfolio requires a non-empty list: ${field}.`);
   };
   const ids = new Set<string>();
-  for (const field of ['name', 'title', 'tagline', 'location', 'workAuthorization'] as const) requireText(corpus[field], field);
+  for (const field of ['name', 'title', 'tagline', 'profileIntro', 'location', 'workAuthorization'] as const) requireText(corpus[field], field);
   for (const field of ['about', 'skills', 'languages', 'preferences'] as const) {
     requireList(corpus[field], field);
     corpus[field].forEach((value, index) => requireText(value, `${field}[${index}]`));

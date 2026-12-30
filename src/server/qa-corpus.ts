@@ -1,4 +1,4 @@
-import { portfolio } from '../data/portfolio.ts';
+import { portfolio, professionalDevelopment } from '../data/portfolio.ts';
 
 /** A build-bundled projection of approved public records, with server-owned citation URLs. */
 export const evidence = [
@@ -8,7 +8,7 @@ export const evidence = [
   ...portfolio.experience.map(record => ({ id: record.id, label: `${record.title} at ${record.organization}`, facts: record })),
   ...portfolio.projects.map(record => ({ id: record.id, label: record.title, facts: record })),
   ...portfolio.education.map(record => ({ id: record.id, label: record.title, facts: record })),
-  ...portfolio.certifications.map(record => ({ id: record.id, label: record.title, facts: record })),
+  ...professionalDevelopment.map(record => ({ id: record.id, label: record.title, facts: record })),
   ...portfolio.recognition.map(record => ({ id: record.id, label: record.title, facts: record })),
 ];
 

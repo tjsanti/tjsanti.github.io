@@ -15,7 +15,7 @@ const labels = { about: 'ABOUT', experience: 'EXPERIENCE', project: 'PROJECT EVI
 <article class="evidence-content">
   <p class="evidence-kind">{labels[exhibit.kind]}</p><h2 id={`evidence-title-${exhibit.id}`}>{title}</h2>
 
-  {exhibit.kind === 'about' && <><p class="evidence-lede">{portfolio.title}</p>{portfolio.about.map(paragraph => <p>{paragraph}</p>)}<ProfileFacts /><div class="evidence-links"><a href="/profile/#about">Read the complete Profile <span aria-hidden="true">↗</span></a></div></>}
+  {exhibit.kind === 'about' && <><p class="evidence-lede">{portfolio.title}</p>{portfolio.about.map(paragraph => <p>{paragraph}</p>)}<ProfileFacts /><div class="evidence-links"><a href="/profile/">Read the complete Profile <span aria-hidden="true">↗</span></a></div></>}
 
   {exhibit.kind === 'experience' && <><p class="evidence-lede">A record of roles, responsibilities, and the work behind them.</p>{portfolio.experience.map(record => <section class="evidence-record"><p class="evidence-period">{record.period} · {record.organization}</p><h3>{record.title}</h3><p>{record.summary}</p><ul>{record.bullets.map(bullet => <li>{bullet}</li>)}</ul><a href={`/profile/#${record.id}`}>Read this experience in the Profile <span aria-hidden="true">↗</span></a></section>)}</>}
 
